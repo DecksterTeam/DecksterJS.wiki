@@ -1,5 +1,5 @@
 Welcome to the DecksterJS wiki!  
 
-Here you will find information on getting started with Deckster and Angular, as well as an example card configuration in an Angular app.  
+Here you will find information on getting started with Deckster and front-end frameworks like AngularJS and ReactJS.
 
-Coming soon!
+See sidebar on the right for wiki pages.

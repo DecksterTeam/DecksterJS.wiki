@@ -1,12 +1,37 @@
 #### Step-by-step instructions to add a Deckster dashboard to an Angular app:
 
-1. Add the following to your bower.json file and run `bower install`:  
-`"decksterjs": "https://github.com/DecksterTeam/DecksterJS.git#^0.2.28"`  
-Also ensure that Deckster's dependencies are installed:  
-    `"jquery": "~1.11.2",`   
-    `"bootstrap-css-only": "~3.3.2",`   
-    `"gridster": "https://github.com/DecksterTeam/gridster.js.git#~0.6.5",`   
-    `"spin.js": "~2.0.2"`
+1. Install DecksterJS:  
+
+    #### Bower ####
+    ```
+    $ bower install --save https://github.com/DecksterTeam/DecksterJS.git 
+    ``` 
+    A [jQuery](https://jquery.com/), [bootstrap-css-only](https://github.com/fyockm/bootstrap-css-only), [Gridster.js](https://github.com/DecksterTeam/gridster.js), and [spin.js](http://spin.js.org/) will be installed as dependencies automatically. If it doesn't install them automatically, install them manually.
+
+    ```
+    $ bower install --save jquery#~1.11.2
+    $ bower install --save bootstrap-css-only#~3.3.2
+    $ bower install --save https://github.com/DecksterTeam/gridster.js.git#~0.6.5
+    $ bower install --save spin.js
+    ```
+
+    Add the css dependencies to the `<head>` section of your main html file (index.html)
+
+    ``` html
+    <link rel="stylesheet" href="bower_components/bootstrap-css-only/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bower_components/gridster/dist/jquery.gridster.css">
+    <link rel="stylesheet" href="bower_components/decksterjs/dist/jquery.deckster.css">
+    ```
+
+    Append the css dependencies to the bottom of `<body>` section of your main html file (index.html)
+
+    ``` html
+    <script src="bower_components/jquery/dist/jquery.js"></script>
+    <script src="bower_components/angular/angular.js"></script>
+    <script src="bower_components/angular-route/angular-route.js"></script>
+    <script src="bower_components/gridster/dist/jquery.gridster.js"></script>
+    <script src="bower_components/decksterjs/dist/jquery.deckster.js"></script>
+    ```
 
 2. Create three Deckster directives, one for decksterDeck, one for decksterCard, and one for decksterPopout. See [Example Deckster Directives](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Deckster-Directives) for examples.
 

@@ -2,7 +2,7 @@
 
 * They uses the [ng-lodash](https://github.com/rockabox/ng-lodash) Angular wrapper instead of the straight [lodash](https://lodash.com/) library. Either would need to be installed and injected into the module.
 * They are created in a module called "core." Change this to your what your main module is called.
-* Example code elsewhere in this wiki use the Card factory, and the Card factory uses the DataManager factory ([[below|#DataManager.service.js]]). The DataManager in turn makes references to other services that have not been included. These sections have been commented out so that this piece of code is more self-contained, but you may choose to create these services and/or edit this code.
+* Example code elsewhere in this wiki use the Card factory, and the Card factory uses the DataManager factory ([[below|#datamanager.service.js]]). The DataManager in turn makes references to other services that have not been included. These sections have been commented out so that this piece of code is more self-contained, but you may choose to create these services and/or edit this code.
 
 # Card.service.js
 

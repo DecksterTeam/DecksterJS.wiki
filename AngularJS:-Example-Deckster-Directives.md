@@ -1,5 +1,5 @@
-Change the templateUrls to desired template url (decksterDeck.html).
-
+## `<deckster-deck></deckster-deck>`
+```
 .directive('decksterDeck', function ($parse, $timeout) {
 
         var defaults = {
@@ -14,7 +14,8 @@ Change the templateUrls to desired template url (decksterDeck.html).
         return {
             restrict: 'EA',
             replace: true,
-            templateUrl: 'modules/core/client/views/decksterDeck.html', // TODO
+            // TODO: preferably put this template into a separate HTML file and refer to using templateUrl
+            template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
             scope: {
                 deck: '=',
                 initialized: '='
@@ -58,7 +59,10 @@ Change the templateUrls to desired template url (decksterDeck.html).
             }
         };
     })
+```
 
+## `<deckster-card></deckster-card>`
+```
     .directive('decksterCard', function ($parse, $q, $http, $timeout) {
 
 
@@ -66,20 +70,6 @@ Change the templateUrls to desired template url (decksterDeck.html).
             restrict: 'E',
             require: ['^decksterDeck', 'decksterCard'],
             controller: function ($scope, $compile) {
-                // //Default summaryContentHtml function
-                // this.getSummaryContent = function (card, cb) {
-                //   $timeout(function() {
-                //     cb($compile('<div></div>')($scope));
-                //   });
-                // };
-                //
-                // // Default detailsContentHtml function
-                // this.getDetailsContent = function (card, cb) {
-                //   $timeout(function() {
-                //     cb($compile('<div></div>')($scope));
-                //   });
-                // };
-
                 // Default leftControlsHtml function
                 this.getLeftControlsContent = function (card, cb) {
                     $timeout(function() {
@@ -168,8 +158,10 @@ Change the templateUrls to desired template url (decksterDeck.html).
             }
         };
     })
+```
 
-    //deckster popout
+## `<deckster-popout></deckster-popout>`
+```
     .directive('decksterPopout', ['$injector', '$compile', '$http', 'Deckster', function($injector, $compile, $http, Deckster) {
         return {
             restrict: 'E',

@@ -1,8 +1,8 @@
-The following are some blocks of code that could be used in an AngularJS app using DecksterJS.
+These blocks of code are examples of how to configure your cards and add them to your module.
 
-These configurations are done for the pop-out feature.
-
-    app = angular.module('decksterTestApp', ['ngRoute', 'decksterjs'])
+Configure the pop-out functionality
+```
+    app = angular.module('core', ['ngRoute', 'decksterjs'])
     .config(['$routeProvider', function($routeProvider) {
 
       // Configures the base URL for deckster pop-outs
@@ -13,19 +13,19 @@ These configurations are done for the pop-out feature.
         templateUrl: 'partials/deckster-popout.html'
       });
     }]);
-
+```
 ----
 The following controller configures a specific page to have a Deckster deck
-
+```
     app.controller('MainCtrl', ['$scope', '$http', '$compile', '$timeout', function ($scope, $http, $compile, $timeout) {
       $scope.initialized = false;
-      $scope.mainDeck = {
+      $scope.mainDeck = { // the name "mainDeck" should be referenced in your decksterDeck directive.
         rootUrl: '#/deckster',
         // These are example option settings for gridster (see http://gridster.net/#documentation)
         gridsterOpts: {
           max_cols: 4,
           widget_margins: [10, 10],
-          widget_base_dimensions: ['auto', 250],
+          widget_base_dimensions: ['auto', 250], // define height of one "row"
           responsive_breakpoint: 850
         }
       };
@@ -45,15 +45,16 @@ The following controller configures a specific page to have a Deckster deck
         });
       };
 
-      // Example definition of a static array of card configurations. This information could also be loaded them from a server (ex: user defined cards)
+      // Example definition of a static array of card configurations in "mainDeck."
+      // This information could also be loaded them from a server (ex: user defined cards)
       $scope.mainDeck.cards = [
         {
-          title: 'Photos',
+          title: 'Photos', // display title
           id: 'photoCard',
-          hasPopout: true,
-          summaryContentHtml: getSummaryTemplate,
-          detailsContentHtml: getDetailsTemplate,
-          position: {
+          hasPopout: true, // whether pop-out button will appear on card
+          summaryContentHtml: getSummaryTemplate, // HTML to appear when not expanded
+          detailsContentHtml: getDetailsTemplate, // HTML to appear when expanded
+          position: { // produces a 1x1 card in the left-most corner
             size_x: 1,
             size_y: 1,
             col: 1,
@@ -116,3 +117,4 @@ The following controller configures a specific page to have a Deckster deck
   });
 
 }]);
+```

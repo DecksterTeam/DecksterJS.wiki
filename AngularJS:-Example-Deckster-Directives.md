@@ -1,25 +1,39 @@
-## `<deckster-deck></deckster-deck>`
-```
-.directive('decksterDeck', function ($parse, $timeout) {
+## Angular Directives for Deckster
+A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here ](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives.
+This definition defines a custom directive called 'decksterDeck' and attaches it to a module called 'app,' which should be the module in your app where you wish to place the Deckster deck.
 
+## Deckster Deck
+
+```
+angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
+```
+Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you configure each deck.
+```
         var defaults = {
             gridsterOpts: {
-                max_cols: 4,
-                widget_margins: [10, 10],
-                widget_base_dimensions: ['auto', 250],
-                responsive_breakpoint: 850
+                max_cols: 4, // max columns
+                widget_margins: [10, 10], // x, y margins between each card
+                widget_base_dimensions: ['auto', 250], // x, y dimensions of rows and columns. 'auto' will set width to be responsive to page size
+                responsive_breakpoint: 850 // responsiveness of when cards change position when one card is dragged
             }
         };
-
+```
+Then define the directive itself:
+```
         return {
-            restrict: 'EA',
-            replace: true,
-            // TODO: preferably put this template into a separate HTML file and refer to using templateUrl
-            template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
-            scope: {
+            restrict: 'EA', // restricts directive to be usable via element tag and attribute
+            replace: true, // 
+            scope: { // sets two-way binding between parent and isolated scope
                 deck: '=',
                 initialized: '='
             },
+```
+Preferably put this template into a separate HTML file and refer to using templateUrl instead of template.
+```
+            template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
+```
+These controller functions will properly set up your Deckster deck:
+```
             controller: function($scope) {
                 $scope.deckInitialized = false;
 
@@ -58,10 +72,10 @@
                 });
             }
         };
-    })
+})
 ```
 
-## `<deckster-card></deckster-card>`
+## Deckster Card
 ```
     .directive('decksterCard', function ($parse, $q, $http, $timeout) {
 

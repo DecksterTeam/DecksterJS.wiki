@@ -1,9 +1,8 @@
 ## Angular Directives for Deckster
-A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here ](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives.
-This definition defines a custom directive called 'decksterDeck' and attaches it to a module called 'app,' which should be the module in your app where you wish to place the Deckster deck.
-
+A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here ](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives. Deckster uses directives to place the deck into the HTML of your app.
+   
 ## Deckster Deck
-
+This definition defines a custom directive called 'decksterDeck' and attaches it to a module called 'app,' which should be the module in your app where you wish to place the Deckster deck.
 ``` js
 angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
 ```
@@ -28,9 +27,17 @@ Then define the directive itself:
             initialized: '='
         },
 ```
-Preferably put this template into a separate HTML file and refer to using templateUrl instead of template.
+Reference a template file for your Deckster deck
 ``` js
-        template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
+        templateUrl: '/partials/decksterDeck.html',
+```
+Within that template, include the following HTML:
+``` html
+<div class="deckster-deck-wrapper">
+    <div class="deckster-deck" deck-options="deck">
+        <deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card>
+    </div>
+</div>'
 ```
 These controller functions will properly set up your Deckster deck:
 ``` js
@@ -84,7 +91,7 @@ angular.module('app').directive('decksterCard', function ($parse, $q, $http, $ti
             require: ['^decksterDeck', 'decksterCard'],
             controller: function ($scope, $compile) {
 ```
-Within the controller, there are several default functions that you may define if you wish. None of these are completely necessary.
+Within the controller, there are several default functions that you may define if you wish. None of these are necessary for basic Deckster functionality.
 ``` js
                 // Default summaryContentHtml function
                 this.getSummaryContent = function (card, cb) {
@@ -141,7 +148,7 @@ Within the controller, there are several default functions that you may define i
                     $scope.card.hidden ? $scope.card.showCard() : $scope.card.hideCard();
                 };
 ```
-This function will set up your defaults as well as create the card itself.
+This function is necessary, and will set up your defaults as well as create the card itself.
 ``` js
                 this.setUpCard = function (cardOpts) {
                     if(!cardOpts.summaryViewType && !cardOpts.detailsViewType) {

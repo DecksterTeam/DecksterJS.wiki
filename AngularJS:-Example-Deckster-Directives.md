@@ -4,80 +4,80 @@ This definition defines a custom directive called 'decksterDeck' and attaches it
 
 ## Deckster Deck
 
-```
+``` js
 angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
 ```
 Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you configure each deck. See [Gridster Documentation](http://dsmorse.github.io/gridster.js/#documentation) for additional options.
-```
-        var defaults = {
-            gridsterOpts: {
-                max_cols: 4, // max columns
-                widget_margins: [10, 10], // x, y margins between each card
-                widget_base_dimensions: ['auto', 250], // x, y dimensions of rows and columns. 'auto' will set width to be responsive to page size
-                responsive_breakpoint: 850 // responsiveness of when cards change position when one card is dragged
-            }
-        };
+``` js
+    var defaults = {
+        gridsterOpts: {
+            max_cols: 4, // max columns
+            widget_margins: [10, 10], // x, y margins between each card
+            widget_base_dimensions: ['auto', 250], // x, y dimensions of rows and columns. 'auto' will set width to be responsive to page size
+           responsive_breakpoint: 850 // responsiveness of when cards change position when one card is dragged
+        }
+    };
 ```
 Then define the directive itself:
-```
-        return {
-            restrict: 'EA', // restricts directive to be usable via element tag and attribute
-            replace: true, // 
-            scope: { // sets two-way binding between parent and isolated scope for 'deck' and 'initialized' variables
-                deck: '=',
-                initialized: '='
-            },
+``` js
+    return {
+        restrict: 'EA', // restricts directive to be usable via element tag and attribute
+        replace: true, // 
+        scope: { // sets two-way binding between parent and isolated scope for 'deck' and 'initialized' variables
+            deck: '=',
+            initialized: '='
+        },
 ```
 Preferably put this template into a separate HTML file and refer to using templateUrl instead of template.
-```
-            template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
+``` js
+        template: '<div class="deckster-deck-wrapper"><div class="deckster-deck" deck-options="deck"><deckster-card ng-repeat="cardOpts in deck.cards" card-options="cardOpts"></deckster-card></div></div>',
 ```
 These controller functions will properly set up your Deckster deck:
-```
-            controller: function($scope) {
-                $scope.deckInitialized = false;
+``` js
+       controller: function($scope) {
+            $scope.deckInitialized = false;
 
-                $scope.$on('deckster:resize', function () {
-                    if ($scope.deckster) {
-                        $timeout(function () {
-                            $scope.deckster.$gridster.recalculate_faux_grid();
-                        });
-                    }
-                });
-
-                this.addCard = function (card, callback) {
-                    $scope.deckster.addCard(card, function (card) {
-                        if (callback) callback(card);
+            $scope.$on('deckster:resize', function () {
+                if ($scope.deckster) {
+                    $timeout(function () {
+                        $scope.deckster.$gridster.recalculate_faux_grid();
                     });
-                };
+                }
+            });
 
-                this.init = function (element, opts) {
-                    $scope.deckster = $(element).deckster(opts).data('deckster');
-                    $scope.deckInitialized = true;
-                };
-            },
-            link: function (scope, element, attrs, ctrl) {
-                var deckOptions = $.extend(true, {}, defaults, scope.deck);
-                var $deckEl = $(element).find('.deckster-deck');
-
-                scope.$watch('initialized', function(init) {
-                    if (init && !scope.deckInitialized) {
-                        ctrl.init($deckEl, deckOptions);
-                    }
+            this.addCard = function (card, callback) {
+                $scope.deckster.addCard(card, function (card) {
+                    if (callback) callback(card);
                 });
+            };
 
-                scope.$on('$destroy', function() {
-                    scope.deckster.destroy();
-                    scope.deckInitialized = false;
-                });
-            }
-        };
+            this.init = function (element, opts) {
+                $scope.deckster = $(element).deckster(opts).data('deckster');
+                $scope.deckInitialized = true;
+            };
+        },
+        link: function (scope, element, attrs, ctrl) {
+            var deckOptions = $.extend(true, {}, defaults, scope.deck);
+            var $deckEl = $(element).find('.deckster-deck');
+
+            scope.$watch('initialized', function(init) {
+                if (init && !scope.deckInitialized) {
+                    ctrl.init($deckEl, deckOptions);
+                }
+            });
+
+            scope.$on('$destroy', function() {
+                scope.deckster.destroy();
+                scope.deckInitialized = false;
+            });
+        }
+    };
 })
 ```
 
 ## Deckster Card
 The instantiation of the Deckster Deck directive should call the Deckster Card directive using `ng-repeat`.
-```
+``` js
 angular.module('app').directive('decksterCard', function ($parse, $q, $http, $timeout) {
         return {
             restrict: 'E',
@@ -85,7 +85,7 @@ angular.module('app').directive('decksterCard', function ($parse, $q, $http, $ti
             controller: function ($scope, $compile) {
 ```
 Within the controller, there are several default functions that you may define if you wish. None of these are completely necessary.
-```
+``` js
                 // Default summaryContentHtml function
                 this.getSummaryContent = function (card, cb) {
                   $timeout(function() {
@@ -142,7 +142,7 @@ Within the controller, there are several default functions that you may define i
                 };
 ```
 This function will set up your defaults as well as create the card itself.
-```
+``` js
                 this.setUpCard = function (cardOpts) {
                     if(!cardOpts.summaryViewType && !cardOpts.detailsViewType) {
                         cardOpts.summaryContentHtml = cardOpts.summaryContentHtml || this.getSummaryContent;
@@ -164,7 +164,7 @@ This function will set up your defaults as well as create the card itself.
             },
 ```
 The link function will then set up the event listeners.
-```
+``` js
             link: function (scope, element, attrs, ctrls) {
                 var deckCtrl = ctrls[0];
                 var cardCtrl = ctrls[1];
@@ -196,7 +196,7 @@ The link function will then set up the event listeners.
 
 ## Deckster Popout
 This directive should configure the Deckster popout functionality, if you wish you use that.
-```
+``` js
 angular.module('app').directive('decksterPopout', ['$injector', '$compile', '$http', 'Deckster', function($injector, $compile, $http, Deckster) {
         return {
             restrict: 'E',

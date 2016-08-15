@@ -2,9 +2,10 @@ These blocks of code are examples of how to configure your cards and add them to
 
 First, inject these dependencies into your module
 ```
-    app = angular.module('core', ['ngRoute', 'decksterjs'])
+app = angular.module('core', ['ngRoute', 'decksterjs'])
 ```
 Then, if needed, configure the routing of the pop-out functionality in a configuration block
+```
     app.config(['$routeProvider', function($routeProvider) {
 
       // Configures the base URL for deckster pop-outs
@@ -16,7 +17,6 @@ Then, if needed, configure the routing of the pop-out functionality in a configu
       });
     }]);
 ```
-
 You will then need to configure the controller to have a Deckster deck. First, inject the following Angular services:
 ```
 app.controller('PageController', ['$scope', '$http', '$compile', '$timeout', function ($scope, $http, $compile, $timeout) {

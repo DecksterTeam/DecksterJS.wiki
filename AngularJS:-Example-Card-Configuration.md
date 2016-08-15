@@ -1,28 +1,28 @@
 These blocks of code are examples of how to configure your cards and add them to your module.
 
 First, inject these dependencies into your module
-```
+``` js
 app = angular.module('core', ['ngRoute', 'decksterjs'])
 ```
 Then, if needed, configure the routing of the pop-out functionality in a configuration block
-```
-    app.config(['$routeProvider', function($routeProvider) {
+``` js
+app.config(['$routeProvider', function($routeProvider) {
 
-      // Configures the base URL for deckster pop-outs
-      var popoutRoute = Deckster.getPopoutRoute('/deckster/');
+   // Configures the base URL for deckster pop-outs
+   var popoutRoute = Deckster.getPopoutRoute('/deckster/');
 
-      // Configures the pop-out base template
-      $routeProvider.when(popoutRoute.fullPath, {
-        templateUrl: 'partials/deckster-popout.html'
-      });
-    }]);
+   // Configures the pop-out base template
+   $routeProvider.when(popoutRoute.fullPath, {
+      templateUrl: 'partials/deckster-popout.html'
+   });
+ }]);
 ```
 You will then need to configure the controller to have a Deckster deck. First, inject the following Angular services:
-```
+``` js
 app.controller('PageController', ['$scope', '$http', '$compile', '$timeout', function ($scope, $http, $compile, $timeout) {
 ```
 Then, within the controller, set initialized to false and configure your deck. Here we are calling it mainDeck, but you may have multiple decks.
-```
+``` js
       $scope.initialized = false;
       $scope.mainDeck = { // the name "mainDeck" should be referenced in your decksterDeck directive.
         rootUrl: '#/deckster',
@@ -36,7 +36,7 @@ Then, within the controller, set initialized to false and configure your deck. H
       };
 ```
 Each card in your deck will need some way to acquire the data it should display. The following two functions are examples of how to retrieve a particular HTML partial. You can configure the cards to display a different partial depending on whether they are expanded ('details') or not ('summary'). Here we have those two separated into two functions, both retrieving a sample HTML file.
-```
+``` js
     // Example configuration of how the content is fetched for the "summary" and "detailed" views of each card.
       var getSummaryTemplate = function(cardConfig, cb) {
         // Not using the cardConfig here but you could use it to make request
@@ -53,7 +53,7 @@ Each card in your deck will need some way to acquire the data it should display.
       };
 ```
 Then create your cards. Below is an example of a static array added to the cards field of your mainDeck object, but they can also be loaded from a server.
-```
+``` js
       $scope.mainDeck.cards = [
         {
           title: 'Photos', // display title
@@ -120,7 +120,7 @@ Then create your cards. Below is an example of a static array added to the cards
       ];
 ```
 Once the cards are loaded (could be done in a async call) initialize the deck
-```
+``` js
   $timeout(function () {
     $scope.initialized = true;
   });

@@ -7,7 +7,7 @@ This definition defines a custom directive called 'decksterDeck' and attaches it
 ```
 angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
 ```
-Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you configure each deck.
+Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you configure each deck. See [Gridster Documentation](http://dsmorse.github.io/gridster.js/#documentation) for additional options.
 ```
         var defaults = {
             gridsterOpts: {
@@ -23,7 +23,7 @@ Then define the directive itself:
         return {
             restrict: 'EA', // restricts directive to be usable via element tag and attribute
             replace: true, // 
-            scope: { // sets two-way binding between parent and isolated scope
+            scope: { // sets two-way binding between parent and isolated scope for 'deck' and 'initialized' variables
                 deck: '=',
                 initialized: '='
             },
@@ -76,14 +76,30 @@ These controller functions will properly set up your Deckster deck:
 ```
 
 ## Deckster Card
+The instantiation of the Deckster Deck directive should call the Deckster Card directive using `ng-repeat`.
 ```
-    .directive('decksterCard', function ($parse, $q, $http, $timeout) {
-
-
+angular.module('app').directive('decksterCard', function ($parse, $q, $http, $timeout) {
         return {
             restrict: 'E',
             require: ['^decksterDeck', 'decksterCard'],
             controller: function ($scope, $compile) {
+```
+Within the controller, there are several default functions that you may define if you wish. None of these are completely necessary.
+```
+                // Default summaryContentHtml function
+                this.getSummaryContent = function (card, cb) {
+                  $timeout(function() {
+                    cb($compile('<div></div>')($scope));
+                  });
+                };
+                
+                // Default detailsContentHtml function
+                this.getDetailsContent = function (card, cb) {
+                  $timeout(function() {
+                    cb($compile('<div></div>')($scope));
+                  });
+                };
+
                 // Default leftControlsHtml function
                 this.getLeftControlsContent = function (card, cb) {
                     $timeout(function() {
@@ -122,9 +138,11 @@ These controller functions will properly set up your Deckster deck:
                 };
 
                 this.toggleCard = function () {
-                    // $scope.card.hidden ? $scope.card.showCard() : $scope.card.hideCard();
+                    $scope.card.hidden ? $scope.card.showCard() : $scope.card.hideCard();
                 };
-
+```
+This function will set up your defaults as well as create the card itself.
+```
                 this.setUpCard = function (cardOpts) {
                     if(!cardOpts.summaryViewType && !cardOpts.detailsViewType) {
                         cardOpts.summaryContentHtml = cardOpts.summaryContentHtml || this.getSummaryContent;
@@ -143,8 +161,10 @@ These controller functions will properly set up your Deckster deck:
 
                     return cardOpts;
                 };
-
             },
+```
+The link function will then set up the event listeners.
+```
             link: function (scope, element, attrs, ctrls) {
                 var deckCtrl = ctrls[0];
                 var cardCtrl = ctrls[1];
@@ -174,9 +194,10 @@ These controller functions will properly set up your Deckster deck:
     })
 ```
 
-## `<deckster-popout></deckster-popout>`
+## Deckster Popout
+This directive should configure the Deckster popout functionality, if you wish you use that.
 ```
-    .directive('decksterPopout', ['$injector', '$compile', '$http', 'Deckster', function($injector, $compile, $http, Deckster) {
+angular.module('app').directive('decksterPopout', ['$injector', '$compile', '$http', 'Deckster', function($injector, $compile, $http, Deckster) {
         return {
             restrict: 'E',
             link: function(scope, element) {

@@ -33,11 +33,9 @@
     <script src="bower_components/decksterjs/dist/jquery.deckster.js"></script>
     ```
 
-2. Create three Deckster directives, one for decksterDeck, one for decksterCard, and one for decksterPopout. See [Example Deckster Directives](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Deckster-Directives) for examples.
+2. Create three Deckster directives, one for the deck as a whole, one for a card, and one for the pop-out (if desired). See [Example Deckster Directives](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Deckster-Directives) for examples.
 
-3. Add Data Manager and Card factories, if desired. See [Example Factories](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Factories) for examples.
+3. Configure your deck in the relevant controller and add content to those cards. See [Example Card Configuration](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Card-Configuration) for an example.
 
-4. Configure your deck in the relevant controller and add content to those cards. See [Example Card Configuration](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Card-Configuration) for an example.
-
-5. Add a decksterDeck directive to the desired HTML page. This example will show the cards in a mainDeck array if the user is logged in:   
+4. Add a decksterDeck directive to the desired HTML page. This example will show the cards in a mainDeck array if the user is logged in:   
 `<deckster-deck ng-show="authentication.user" deck="mainDeck" initialized="initialized" ng-if="initialized"></deckster-deck>`

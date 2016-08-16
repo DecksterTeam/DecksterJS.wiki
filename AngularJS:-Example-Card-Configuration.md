@@ -1,5 +1,3 @@
-These blocks of code are examples of how to configure your cards and add them to your module.
-
 First, inject these dependencies into your module
 ``` js
 app = angular.module('core', ['ngRoute', 'decksterjs'])
@@ -17,11 +15,11 @@ app.config(['$routeProvider', function($routeProvider) {
    });
  }]);
 ```
-You will then need to configure the controller to have a Deckster deck. First, inject the following Angular services:
+You will then need to configure the controller to have a Deckster deck. First, inject your needed Angular services:
 ``` js
 app.controller('PageController', ['$scope', '$http', '$compile', '$timeout', function ($scope, $http, $compile, $timeout) {
 ```
-Then, within the controller, set initialized to false and configure your deck. Here we are calling it mainDeck, but you may have multiple decks.
+Then, within the controller, set initialized to false and configure your deck. Here it is called 'mainDeck', but you may have multiple decks and name them as appropriate.
 ``` js
       $scope.initialized = false;
       $scope.mainDeck = { // the name "mainDeck" should be referenced in your decksterDeck directive.
@@ -35,7 +33,7 @@ Then, within the controller, set initialized to false and configure your deck. H
         }
       };
 ```
-Each card in your deck will need some way to acquire the data it should display. The following two functions are examples of how to retrieve a particular HTML partial. You can configure the cards to display a different partial depending on whether they are expanded ('details') or not ('summary'). Here we have those two separated into two functions, both retrieving a sample HTML file.
+Each card in your deck will need some way to acquire the data it should display. The following two functions are examples of how to retrieve a particular HTML partial. You can configure the cards to display a different partial depending on whether they are expanded ('details') or not ('summary'). Here those two are separated into two functions, both retrieving a sample HTML file that you may create.
 ``` js
     // Example configuration of how the content is fetched for the "summary" and "detailed" views of each card.
       var getSummaryTemplate = function(cardConfig, cb) {

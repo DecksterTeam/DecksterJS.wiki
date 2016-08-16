@@ -2,11 +2,11 @@
 A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here ](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives. Deckster uses directives to place the deck into the HTML of your app.
    
 ## Deckster Deck
-This definition defines a custom directive called 'decksterDeck' and attaches it to a module called 'app,' which should be the module in your app where you wish to place the Deckster deck.
+Define your custom directive and call it 'decksterDeck', attaching it to the module in your app where you wish to place the Deckster deck.
 ``` js
 angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
 ```
-Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you configure each deck. See [Gridster Documentation](http://dsmorse.github.io/gridster.js/#documentation) for additional options.
+Then, within this function, you might want to define your defaults for [Gridster](http://dsmorse.github.io/gridster.js/), the jQuery plug-in that Deckster is based on. These defaults can be overridden as you [configure each deck](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Card-Configuration), but they should be defined at least in once of those places. See [Gridster Documentation](http://dsmorse.github.io/gridster.js/#documentation) for additional options.
 ``` js
     var defaults = {
         gridsterOpts: {
@@ -21,7 +21,7 @@ Then define the directive itself:
 ``` js
     return {
         restrict: 'EA', // restricts directive to be usable via element tag and attribute
-        replace: true, // 
+        replace: true,
         scope: { // sets two-way binding between parent and isolated scope for 'deck' and 'initialized' variables
             deck: '=',
             initialized: '='
@@ -29,9 +29,9 @@ Then define the directive itself:
 ```
 Reference a template file for your Deckster deck
 ``` js
-        templateUrl: '/partials/decksterDeck.html',
+        templateUrl: '/partials/decksterDeck.html', // insert path to your template file
 ```
-Within that template, include the following HTML:
+Within that template file (decksterDeck.html), include the following HTML:
 ``` html
 <div class="deckster-deck-wrapper">
     <div class="deckster-deck" deck-options="deck">
@@ -148,7 +148,7 @@ Within the controller, there are several default functions that you may define i
                     $scope.card.hidden ? $scope.card.showCard() : $scope.card.hideCard();
                 };
 ```
-This function is necessary, and will set up your defaults as well as create the card itself.
+This function IS necessary, and will set up your defaults as well as create the card itself.
 ``` js
                 this.setUpCard = function (cardOpts) {
                     if(!cardOpts.summaryViewType && !cardOpts.detailsViewType) {
@@ -247,3 +247,7 @@ angular.module('app').directive('decksterPopout', ['$injector', '$compile', '$ht
             }
         };
     }]);
+```
+
+## Complete Example
+See the [directive file](https://github.com/DecksterTeam/DecksterJS/blob/06bde7b8b71df3614e1ad03f631cca17342de3fe/javascripts/angular/deckster.angular.js) for the Github Pages' Angular example for a complete example of these directives.

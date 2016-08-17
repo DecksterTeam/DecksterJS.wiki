@@ -1,8 +1,11 @@
 ## Angular Directives for Deckster
-A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here ](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives. Deckster uses directives to place the deck into the HTML of your app.
+A custom Angular directive will allow you to insert one piece of HTML into another via an HTML tag or attribute. [See here](https://www.sitepoint.com/practical-guide-angularjs-directives/) for an explanation of Angular directives. Deckster uses directives to place the deck into the HTML of your app. This page explains how to write directives for the deck, card, and pop-out.
+
+## Complete Example
+See the [directive file](https://github.com/DecksterTeam/DecksterJS/blob/06bde7b8b71df3614e1ad03f631cca17342de3fe/javascripts/angular/deckster.angular.js) for the Github Pages' Angular example for a complete example of these directives.
    
 ## Deckster Deck
-Define your custom directive and call it 'decksterDeck', attaching it to the module in your app where you wish to place the Deckster deck.
+Define your custom directive and call it 'decksterDeck'. This is the directive you will instantiate in your own HTML.
 ``` js
 angular.module('app').directive('decksterDeck', function ($parse, $timeout) {
 ```
@@ -201,8 +204,8 @@ The link function will then set up the event listeners.
     })
 ```
 
-## Deckster Popout
-This directive should configure the Deckster popout functionality, if you wish you use that.
+## Deckster Pop-out
+This directive should configure the Deckster pop-out functionality, if you wish you use that.
 ``` js
 angular.module('app').directive('decksterPopout', ['$injector', '$compile', '$http', 'Deckster', function($injector, $compile, $http, Deckster) {
         return {
@@ -248,6 +251,3 @@ angular.module('app').directive('decksterPopout', ['$injector', '$compile', '$ht
         };
     }]);
 ```
-
-## Complete Example
-See the [directive file](https://github.com/DecksterTeam/DecksterJS/blob/06bde7b8b71df3614e1ad03f631cca17342de3fe/javascripts/angular/deckster.angular.js) for the Github Pages' Angular example for a complete example of these directives.

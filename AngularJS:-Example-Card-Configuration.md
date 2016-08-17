@@ -1,3 +1,7 @@
+### Complete Example
+See the Angular Example's [main controller](https://github.com/DecksterTeam/DecksterJS/blob/06bde7b8b71df3614e1ad03f631cca17342de3fe/javascripts/angular/app.js) for a complete example.
+
+### Step-by-step
 First, inject these dependencies into your module
 ``` js
 app = angular.module('core', ['ngRoute', 'decksterjs'])

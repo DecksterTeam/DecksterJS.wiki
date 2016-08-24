@@ -37,7 +37,7 @@
 
 3. [Configure your deck in the relevant controller and add content to those cards](https://github.com/DecksterTeam/DecksterJS/wiki/AngularJS:-Example-Card-Configuration).
 
-4. Finally, place the `<deckster-deck></deckster-deck>` directive tag into the HTML where you want the deck to appear. This example will show the deck called  'mainDeck', but only if the user is logged in AND the deck itself has been initialized within the controller:
+4. Finally, place the `<deckster-deck></deckster-deck>` directive tag into the HTML where you want the deck to appear. This example will show the deck called  'mainDeck', but only if the deck itself has been initialized within the controller:
 ``` html
-<deckster-deck ng-show="authentication.user" deck="mainDeck" initialized="initialized" ng-if="initialized"></deckster-deck>
+<deckster-deck deck="mainDeck" initialized="initialized" ng-if="initialized"></deckster-deck>
 ```   
